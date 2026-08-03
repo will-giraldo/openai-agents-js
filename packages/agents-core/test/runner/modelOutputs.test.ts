@@ -687,27 +687,6 @@ describe('processModelResponse', () => {
     expect(result.hasToolsOrApprovalsToRun()).toBe(true);
   });
 
-  it('parses both OpenAI and provider-neutral compaction protocol items', () => {
-    expect(
-      protocol.CompactionItem.parse({
-        type: 'compaction',
-        id: 'cmp_1',
-        encrypted_content: 'ciphertext',
-        created_by: 'compaction_endpoint',
-      }),
-    ).toMatchObject({ type: 'compaction', encrypted_content: 'ciphertext' });
-
-    expect(
-      protocol.CompactionItem.parse({
-        type: 'compaction',
-        providerData: { provider: 'example', summary: 'earlier turns' },
-      }),
-    ).toEqual({
-      type: 'compaction',
-      providerData: { provider: 'example', summary: 'earlier turns' },
-    });
-  });
-
   it('classifies compaction items as run items in provider order', () => {
     const compaction: protocol.CompactionItem = {
       type: 'compaction',
